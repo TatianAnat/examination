@@ -20,8 +20,11 @@ public class JavaQuestionService implements QuestionService {
     }
 
     @Override
-    public boolean removeQuestion(Question question) {
-        return questions.remove(question);
+    public void removeQuestion(Question question) {
+        boolean removed = questions.remove(question);
+        if (!removed) {
+            throw new QuestionNotFoundException("Qustion not found!");
+        }
     }
 
     @Override

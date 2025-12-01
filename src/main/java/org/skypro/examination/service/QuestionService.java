@@ -9,7 +9,7 @@ import java.util.Set;
  */
 public interface QuestionService {
     void addQuestion(Question question);
-    boolean removeQuestion(Question question);
+    void removeQuestion(Question question);
     Set<Question> findAllQuestions();
     Question getRandomQuestion();
 }

@@ -3,6 +3,7 @@ package org.skypro.examination.controller;
 import org.skypro.examination.model.Question;
 import org.skypro.examination.service.impl.JavaQuestionService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -31,16 +32,12 @@ public class JavaQuestionController {
      * удалить вопрос
      */
     @GetMapping("/remove")
-    public String removeQuestion(@RequestParam String question,
-                                 @RequestParam String answer) {
-        Question q = new Question(question,answer);
-        boolean removed = questionService.removeQuestion(q);
-        if (removed) {
-            return "Question removed successfully";
-        } else {
-            return "Question not found";
+    public ResponseEntity<String> removeQuestion(@RequestParam String question,
+                                         @RequestParam String answer) {
+        questionService.removeQuestion(new Question(question,answer));
+        return ResponseEntity.ok( "Question removed successfully");
         }
-    }
+
     /**
      * получить список всех вопросов
      */
