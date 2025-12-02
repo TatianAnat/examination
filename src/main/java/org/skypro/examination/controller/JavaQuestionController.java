@@ -32,12 +32,11 @@ public class JavaQuestionController {
      * удалить вопрос
      */
     @GetMapping("/remove")
-    public ResponseEntity<String> removeQuestion(@RequestParam String question,
-                                         @RequestParam String answer) {
-        questionService.removeQuestion(new Question(question,answer));
-        return ResponseEntity.ok( "Question removed successfully");
-        }
-
+    public String removeQuestion(@RequestParam String question,
+                                 @RequestParam String answer) {
+        questionService.removeQuestion(new Question(question, answer));
+        return "Вопрос успешно удалён";
+    }
     /**
      * получить список всех вопросов
      */
