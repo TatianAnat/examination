@@ -17,4 +17,14 @@ public class GlobalExceptionHandler {
     public String handleQuestionNotFoundException(QuestionNotFoundException ex) {
         return "Вопрос не найден";
     }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<String> handleIllegalArgument(IllegalArgumentException ex) {
+        /**
+         * 400 с текстом ошибки
+         */
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(ex.getMessage());
+    }
 }
